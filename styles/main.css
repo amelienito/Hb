@@ -416,12 +416,12 @@ button { font: inherit; color: inherit; }
 .rv-float.neg { color: var(--alerte); }
 @keyframes float-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
 
-.rv-intro { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) 10px; }
+.rv-intro { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) 10px; overflow-x: clip; }   /* (le grand cercle déborde exprès à droite : sans « clip », sur ordi la page défilait de côté) */
 .rv-intro-art { position: absolute; top: 2svh; right: -18vw; width: 78vw; max-width: 420px; opacity: .1; pointer-events: none; }
 .rv-intro-art svg { display: block; width: 100%; height: auto; }
 .rv-intro-art svg * { stroke: var(--or); fill: var(--or); }
 .rv-intro-art svg circle { fill: none; }
-.rv-intro h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(72px, 24vw, 140px); line-height: .82; }
+.rv-intro h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(64px, min(24vw, 17vh), 140px); line-height: .82; }
 .rv-intro .lead { margin: 16px 0 0; color: rgba(241,243,238,.78); font-size: 18px; max-width: 22em; }
 .rv-rules { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: rgba(241,243,238,.75); font-size: 16px; }
 .rv-rules li { display: flex; gap: 12px; align-items: baseline; }
@@ -435,6 +435,14 @@ button { font: inherit; color: inherit; }
 .rv-rival b { font-family: var(--display); font-weight: 900; font-size: 34px; color: var(--or); }
 .rv-start { margin-top: 18px; }
 .rv-start .btn { width: 100%; background: var(--or); color: #241405; min-height: 58px; font-size: 18px; }
+/* écran bas (PC 1366 × 768, MacBook 13″) : tout se resserre pour que « Jouer » soit visible sans défiler */
+@media (max-height: 800px) {
+  .rv-intro .lead { margin-top: 10px; font-size: 17px; }
+  .rv-rules { margin-top: 12px; gap: 4px; }
+  .rv-rival { margin-top: 14px; padding: 10px 16px; }
+  .rv-rival b { font-size: 28px; }
+  .rv-start { margin-top: 12px; }
+}
 .rv-count {
   position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none;
   font-family: var(--display); font-weight: 900; font-size: 40vw; color: var(--or);
