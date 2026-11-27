@@ -323,7 +323,7 @@ button { font: inherit; color: inherit; }
 .rx-board { flex: 1 1 auto; display: grid; place-items: center; padding: 0 12px; touch-action: manipulation; }
 .rx-board canvas { display: block; touch-action: manipulation; }
 .rx-hint {
-  min-height: 44px; margin: 6px var(--gutter) 0; text-align: center;
+  min-height: 44px; margin: 6px auto 0; padding: 0 var(--gutter); max-width: 64ch; text-align: center; text-wrap: pretty;
   font-size: 15px; color: rgba(241,243,238,.75);
 }
 .rx-helprow { display: none; justify-content: center; gap: 10px; padding: 2px var(--gutter) 4px; }
@@ -653,7 +653,7 @@ button { font: inherit; color: inherit; }
 .pf-votes .pf-choice { min-height: 96px; font-size: 26px; }
 .pf-yes { background: linear-gradient(135deg, #1b7a4e, #2fbf7d); }
 .pf-no { background: linear-gradient(135deg, #8a1730, #ff4f6d); }
-.pf-react { min-height: 3.2em; margin: 14px 0 0; font-size: 17px; line-height: 1.4; color: rgba(241,243,238,.85); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+.pf-react { min-height: 3.2em; margin: 14px 0 0; max-width: 62ch; text-wrap: pretty; font-size: 17px; line-height: 1.4; color: rgba(241,243,238,.85); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
 .pf-react.on { opacity: 1; transform: none; }
 .pf-next { align-self: stretch; margin-top: 6px; }
 .pf-result { padding-top: 10px; }
